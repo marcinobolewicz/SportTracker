@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 @main
 struct SportTrackerApp: App {
@@ -6,5 +7,6 @@ struct SportTrackerApp: App {
         WindowGroup {
             RootView()
         }
+        .modelContainer(for: Activity.self)
     }
 }
