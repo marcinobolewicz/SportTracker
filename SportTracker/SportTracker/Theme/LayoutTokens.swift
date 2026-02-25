@@ -7,7 +7,7 @@ struct SpacingTokens: Sendable {
     let lg: CGFloat
     let xl: CGFloat
 
-    init(
+    nonisolated init(
         xs: CGFloat = 4,
         sm: CGFloat = 8,
         md: CGFloat = 16,
@@ -27,7 +27,7 @@ struct RadiusTokens: Sendable {
     let md: CGFloat
     let lg: CGFloat
 
-    init(
+    nonisolated init(
         sm: CGFloat = 8,
         md: CGFloat = 12,
         lg: CGFloat = 16
@@ -44,7 +44,7 @@ struct IconSize {
     let lg: CGFloat
     let hero: CGFloat
 
-    init(
+    nonisolated init(
         sm: CGFloat = 20,
         md: CGFloat = 28,
         lg: CGFloat = 44,
