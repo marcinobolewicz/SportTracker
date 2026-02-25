@@ -29,9 +29,22 @@
 		EE09B9AD2F4E16680090A2AB /* SportTrackerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SportTrackerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		EE5AC3342F4F383100FA371D /* Exceptions for "SportTracker" folder in "SportTracker" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = EE09B9932F4E16650090A2AB /* SportTracker */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		EE09B9962F4E16650090A2AB /* SportTracker */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				EE5AC3342F4F383100FA371D /* Exceptions for "SportTracker" folder in "SportTracker" target */,
+			);
 			path = SportTracker;
 			sourceTree = "<group>";
 		};
@@ -400,6 +413,7 @@
 				DEVELOPMENT_TEAM = N44XSS64UK;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SportTracker/Info.plist;
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "SportTracker needs your location to record your activity route.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -434,6 +448,7 @@
 				DEVELOPMENT_TEAM = N44XSS64UK;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SportTracker/Info.plist;
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "SportTracker needs your location to record your activity route.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

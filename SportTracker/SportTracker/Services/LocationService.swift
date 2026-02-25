@@ -15,7 +15,6 @@ final class LocationService: LocationServiceProtocol {
         manager.delegate = delegate
         manager.desiredAccuracy = kCLLocationAccuracyBest
         manager.activityType = .fitness
-        manager.allowsBackgroundLocationUpdates = true
         manager.pausesLocationUpdatesAutomatically = false
         authorizationStatus = LocationAuthorizationStatus(manager.authorizationStatus)
 
@@ -37,11 +36,13 @@ final class LocationService: LocationServiceProtocol {
         let (stream, continuation) = AsyncStream<CLLocation>.makeStream()
         self.locations = stream
         self.continuation = continuation
+        manager.allowsBackgroundLocationUpdates = true
         manager.startUpdatingLocation()
     }
 
     func stopTracking() {
         manager.stopUpdatingLocation()
+        manager.allowsBackgroundLocationUpdates = false
         continuation?.finish()
         continuation = nil
     }
