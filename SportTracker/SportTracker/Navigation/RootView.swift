@@ -1,8 +1,11 @@
 import SwiftUI
+import SwiftData
 
 struct RootView: View {
+    @Environment(\.modelContext) private var modelContext
     @State private var router = AppRouter()
     @State private var theme = AppTheme.default
+    @State private var locationService = LocationService()
 
     var body: some View {
         switch router.flow {
@@ -22,9 +25,26 @@ struct RootView: View {
     private func destination(for route: AppRoute) -> some View {
         switch route {
         case .trackActivity:
-            TrackActivityView()
+            TrackActivityView(
+                locationService: locationService,
+                modelContext: modelContext
+            )
         case .activities:
             ActivitiesView()
+        case .activityDetail(let id):
+            activityDetailView(for: id)
+        }
+    }
+
+    @ViewBuilder
+    private func activityDetailView(for id: PersistentIdentifier) -> some View {
+        if let activity = modelContext.model(for: id) as? Activity {
+            ActivityDetailView(activity: activity)
+        } else {
+            ContentUnavailableView(
+                "Activity Not Found",
+                systemImage: "exclamationmark.triangle"
+            )
         }
     }
 }
